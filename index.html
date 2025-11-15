@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist CSS Gradient Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+        input[type="color"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 8px;
+            padding: 2px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+        input[type="color"]:hover {
+            transform: scale(1.05);
+        }
+        body, html {
+            overflow-x: hidden;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="p-4 md:p-8 min-h-screen flex items-center justify-center">
+
+    <div id="app-container" class="w-full max-w-4xl bg-white p-6 md:p-10 rounded-xl shadow-2xl transition-all duration-300">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2 text-center">
+            <span class="text-indigo-600">Gradien</span> Minimalis
+        </h1>
+        <p class="text-center text-gray-500 mb-8">
+            Buat dan salin kode gradien CSS linear yang indah dengan cepat.
+        </p>
+
+        <div id="gradient-preview" class="w-full h-48 md:h-64 rounded-xl shadow-inner mb-8 transition-all duration-500 border-4 border-gray-100" style="background: linear-gradient(90deg, #0072ff, #00ff72);">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 items-center">
+            <div class="flex flex-col items-center">
+                <label for="color1" class="text-sm font-medium text-gray-700 mb-2">Warna Awal (Color 1)</label>
+                <div class="flex items-center space-x-3">
+                    <input type="color" id="color1" value="#0072ff" class="p-1 rounded-lg border-2 border-indigo-500">
+                    <span id="color1-hex" class="text-gray-800 font-mono text-lg">#0072ff</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <label for="angle" class="text-sm font-medium text-gray-700 mb-2">Sudut (Angle): <span id="angle-value" class="font-bold text-indigo-600">90</span>°</label>
+                <input type="range" id="angle" min="0" max="360" value="90" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer range-lg transition duration-200">
+            </div>
+
+            <div class="flex flex-col items-center">
+                <label for="color2" class="text-sm font-medium text-gray-700 mb-2">Warna Akhir (Color 2)</label>
+                <div class="flex items-center space-x-3">
+                    <input type="color" id="color2" value="#00ff72" class="p-1 rounded-lg border-2 border-green-500">
+                    <span id="color2-hex" class="text-gray-800 font-mono text-lg">#00ff72</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            <label for="css-output" class="text-lg font-semibold text-gray-700">Kode CSS Gradien:</label>
+            <textarea id="css-output" rows="3" readonly class="w-full p-4 font-mono text-sm bg-gray-100 rounded-lg border-2 border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 resize-none shadow-inner"></textarea>
+            <button id="copy-button" class="w-full py-3 bg-indigo-600 text-white font-bold rounded-lg shadow-lg hover:bg-indigo-700 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-indigo-300 active:bg-indigo-800 transform active:scale-98">
+                Salin Kode CSS
+            </button>
+        </div>
+
+        <div id="toast" class="fixed bottom-5 right-5 bg-green-500 text-white px-4 py-2 rounded-lg shadow-xl opacity-0 transition-opacity duration-300 pointer-events-none">
+            Kode berhasil disalin!
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const preview = document.getElementById('gradient-preview');
+            const color1Input = document.getElementById('color1');
+            const color2Input = document.getElementById('color2');
+            const angleInput = document.getElementById('angle');
+            const cssOutput = document.getElementById('css-output');
+            const copyButton = document.getElementById('copy-button');
+            const angleValueSpan = document.getElementById('angle-value');
+            const color1HexSpan = document.getElementById('color1-hex');
+            const color2HexSpan = document.getElementById('color2-hex');
+            const toast = document.getElementById('toast');
+
+            function updateGradient() {
+                const color1 = color1Input.value.toUpperCase();
+                const color2 = color2Input.value.toUpperCase();
+                const angle = angleInput.value;
+
+                color1HexSpan.textContent = color1;
+                color2HexSpan.textContent = color2;
+
+                angleValueSpan.textContent = angle;
+
+                const gradientCss = `linear-gradient(${angle}deg, ${color1}, ${color2})`;
+
+                preview.style.background = gradientCss;
+
+                cssOutput.value = `background: ${gradientCss};\nbackground: -webkit-linear-gradient(${angle}deg, ${color1}, ${color2});\n/* Catatan: Gunakan background-image: untuk properti penuh */`;
+            }
+
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.remove('opacity-0', 'pointer-events-none');
+                toast.classList.add('opacity-100');
+
+                setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0', 'pointer-events-none');
+                }, 3000);
+            }
+
+            color1Input.addEventListener('input', updateGradient);
+            color2Input.addEventListener('input', updateGradient);
+            angleInput.addEventListener('input', updateGradient);
+
+            copyButton.addEventListener('click', () => {
+                cssOutput.select();
+                cssOutput.setSelectionRange(0, 99999);
+
+                try {
+                    const successful = document.execCommand('copy');
+                    if (successful) {
+                        showToast('Kode berhasil disalin!');
+                    } else {
+                        showToast('Gagal menyalin kode. Coba lagi!');
+                    }
+                } catch (err) {
+                    console.error('Gagal menyalin teks: ', err);
+                    showToast('Gagal menyalin (Error konsol).');
+                }
+            });
+
+            updateGradient();
+        });
+    </script>
+</body>
+</html>
