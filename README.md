@@ -36,7 +36,7 @@ git clone [https://github.com/KenshinIO/minimalist-css-gradient-generator.git](h
 
 
 Buka File:
-Buka file index.html langsung di browser web apa pun (Chrome, Firefox, Edge, dll.). Tidak diperlukan server lokal!
+https://kenshinio.github.io/minimalist-css-gradient-generator/
 
 Hasilkan Gradien:
 
